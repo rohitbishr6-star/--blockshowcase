@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlockShowcase | Minecraft Builds</title>
+<style>
+:root{--bg:#101810;--panel:#19251a;--green:#7ed957;--lime:#b6f36b;--text:#f1f7ed;--muted:#b5c5b0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101810ed;border-bottom:1px solid #30432e;backdrop-filter:blur(10px)}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:900;font-size:20px;letter-spacing:.4px}.logo span{color:var(--green)}
+nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:var(--lime)}
+.hero{max-width:1120px;margin:auto;padding:76px 22px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:var(--lime);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(40px,7vw,72px);line-height:.98;margin:14px 0 18px;letter-spacing:-2px}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:570px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 18px;border-radius:8px;background:var(--green);color:#10200e;text-decoration:none;font-weight:900;border:1px solid var(--green)}
+.btn.secondary{background:transparent;color:var(--text);border-color:#52664c}
+.pixel-scene{min-height:300px;border:1px solid #3a5733;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(#7fc5dc 0 56%,#639b46 56% 72%,#3c672f 72%);box-shadow:0 22px 65px #0008}
+.sun{position:absolute;width:58px;height:58px;background:#ffe58a;right:42px;top:34px;box-shadow:0 0 45px #ffe58a88}
+.mountain{position:absolute;bottom:75px;width:0;height:0;border-left:125px solid transparent;border-right:125px solid transparent;border-bottom:150px solid #667f6b}
+.mountain.two{left:105px;bottom:75px;border-left-width:105px;border-right-width:105px;border-bottom:120px solid #48644d}
+.tree{position:absolute;bottom:75px;left:48px;width:35px;height:80px;background:#75502d}.tree:before{content:"";position:absolute;left:-27px;top:-55px;width:90px;height:75px;background:#2f713b;box-shadow:0 0 0 8px #245d32}
+.house{position:absolute;right:58px;bottom:75px;width:115px;height:90px;background:#bd8b54;border:8px solid #805a38}.house:before{content:"";position:absolute;left:-15px;top:-52px;width:130px;height:48px;background:#873f35;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.scene-label{position:absolute;bottom:15px;left:16px;font-weight:900;text-shadow:0 2px 5px #000}
+section{max-width:1120px;margin:auto;padding:36px 22px 65px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter{border:1px solid #40543b;background:#19251a;color:var(--muted);padding:9px 13px;border-radius:20px;cursor:pointer;font-weight:700}
+.filter.active,.filter:hover{background:var(--green);border-color:var(--green);color:#12200f}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid #30432e;border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--green)}
+.art{height:175px;display:flex;align-items:center;justify-content:center;font-size:62px;position:relative;overflow:hidden}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0003)}
+.art span{position:relative;z-index:1;filter:drop-shadow(0 6px 5px #0007)}
+.art.castle{background:linear-gradient(150deg,#a9cce0,#527f8b 60%,#314d40)}
+.art.modern{background:linear-gradient(145deg,#b5d8d0,#577b72 55%,#253b38)}
+.art.base{background:linear-gradient(145deg,#d7a86b,#93613b 55%,#44352c)}
+.art.farm{background:linear-gradient(145deg,#9acb70,#4c874b 60%,#31513a)}
+.art.city{background:linear-gradient(145deg,#8bb8d3,#596f8c 60%,#30384d)}
+.art.redstone{background:linear-gradient(145deg,#d18a70,#803f39 60%,#3e2929)}
+.card-body{padding:16px}.card h3{margin:0 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.tag{font-size:11px;color:var(--lime);background:#2b3c28;padding:5px 8px;border-radius:5px;font-weight:800}
+.empty{display:none;color:var(--muted);padding:25px 0}
+.submit{background:linear-gradient(120deg,#213b24,#17251a);border:1px solid #405b3b;border-radius:14px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.submit p{color:var(--muted);line-height:1.6;margin-bottom:0}
+footer{border-top:1px solid #30432e;color:#8fa28a;text-align:center;padding:25px 15px;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.pixel-scene{min-height:240px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){nav{gap:12px}nav a{font-size:12px}.grid{grid-template-columns:1fr}.section-head{display:block}.submit{display:block}.submit .btn{margin-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">⛏ BLOCK<span>SHOWCASE</span></div><nav><a href="#builds">Builds</a><a href="#share">Share a build</a></nav></div></header>
+<main>
+<div class="hero">
+  <div><div class="eyebrow">A gallery made by players</div><h1>Big ideas.<br><span style="color:var(--green)">Block by block.</span></h1>
+  <p>Explore cool Minecraft builds, get inspiration for your next world, and share your own creations with the community.</p>
+  <div class="actions"><a class="btn" href="#builds">Explore builds ↓</a><a class="btn secondary" href="#share">Share your build</a></div></div>
+  <div class="pixel-scene" aria-label="Pixel-art landscape with a house and trees"><div class="sun"></div><div class="mountain"></div><div class="mountain two"></div><div class="tree"></div><div class="house"></div><div class="scene-label">YOUR NEXT PROJECT STARTS HERE</div></div>
+</div>
+<section id="builds">
+ <div class="section-head"><div><div class="eyebrow">Community inspiration</div><h2>Explore builds</h2><p class="sub">A few ideas to spark your next Minecraft project.</p></div></div>
+ <div class="filters" aria-label="Filter builds">
+  <button class="filter active" data-filter="all">All builds</button><button class="filter" data-filter="medieval">Medieval</button><button class="filter" data-filter="modern">Modern</button><button class="filter" data-filter="survival">Survival</button><button class="filter" data-filter="farm">Farm</button><button class="filter" data-filter="building">Building</button><button class="filter" data-filter="redstone">Redstone</button>
+ </div>
+ <div class="grid" id="buildGrid">
+  <article class="card" data-category="building"><div class="art castle"><span>🏰</span></div><div class="card-body"><h3>Medieval Castle</h3><p>A fortress with tall towers, stone walls and a grand entrance.</p><div class="tags"><span class="tag">MEDIEVAL</span><span class="tag">LARGE</span></div></div></article>
+  <article class="card" data-category="modern"><div class="art modern"><span>🏡</span></div><div class="card-body"><h3>Modern House</h3><p>A clean home with big windows, a garden and a pool.</p><div class="tags"><span class="tag">MODERN</span><span class="tag">HOUSE</span></div></div></article>
+  <article class="card" data-category="survival"><div class="art base"><span>⛏️</span></div><div class="card-body"><h3>Mountain Survival Base</h3><p>A cosy starter base built into a mountain, with storage and farms.</p><div class="tags"><span class="tag">SURVIVAL</span><span class="tag">BASE</span></div></div></article>
+  <article class="card" data-category="farm"><div class="art farm"><span>🌾</span></div><div class="card-body"><h3>Village Farm</h3><p>A peaceful farming area with crop fields, paths and a barn.</p><div class="tags"><span class="tag">SURVIVAL</span><span class="tag">FARM</span></div></div></article>
+  <article class="card" data-category="modern"><div class="art city"><span>🌆</span></div><div class="card-body"><h3>Block City</h3><p>A city skyline concept with roads, towers and neighbourhoods.</p><div class="tags"><span class="tag">MODERN</span><span class="tag">CITY</span></div></div></article>
+  <article class="card" data-category="redstone"><div class="art redstone"><span>⚙️</span></div><div class="card-body"><h3>Redstone Workshop</h3><p>A technical build idea for testing doors, farms and contraptions.</p><div class="tags"><span class="tag">REDSTONE</span><span class="tag">TECHNICAL</span></div></div></article>
+ </div><p class="empty" id="empty">No builds in this category yet.</p>
+</section>
+<section id="share"><div class="submit"><div><div class="eyebrow">Got a cool creation?</div><h2>Put your build on the map.</h2><p>Take a screenshot in Minecraft and share it with your friends. You can add real community submissions to this gallery by editing the cards in the website file.</p></div><a class="btn" href="https://github.com/" target="_blank" rel="noopener">Open GitHub ↗</a></div></section>
+</main>
+<footer>Not an official Minecraft website. Made for builders and block lovers. Minecraft is a trademark of Mojang Studios.</footer>
+<script>
+const buttons=[...document.querySelectorAll('.filter')], cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ buttons.forEach(b=>b.classList.remove('active'));button.classList.add('active');
+ const category=button.dataset.filter;let shown=0;
+ cards.forEach(card=>{const visible=category==='all'||card.dataset.category===category;card.style.display=visible?'':'none';if(visible)shown++;});
+ empty.style.display=shown?'none':'block';
+}));
+</script>
+</body>
+</html>
